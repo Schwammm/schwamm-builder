@@ -1,29 +1,40 @@
-<div  align="center">
-<img
-src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=30&pause=1500&color=3B82F6&center=true&vCenter=true&width=320&lines=schwamm-builder"
-alt="schwamm-builder"
-/>
-<br>
-<img
-src="https://placehold.co/400x400/000000/3B82F6?text=SCHWAMM%0ABUILDER"
-width="500"
-height="500"
-alt="SCHWAMM BUILDER"
-style="border-radius: 12px; margin-top: 15px;"
-/>
-</div>
-<div  align="center">
-<img
-src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=30&pause=1500&color=EF4444&center=true&vCenter=true&width=150&lines=1.1.9%E2%80%8B"
-alt="1.1.9"
-/>
-<br>
+<div align="center">
+  <img
+    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=35&pause=1500&color=EF4444&center=true&vCenter=true&width=320&lines=SCHWAMM-BUILDER"
+    alt="schwamm-builder"
+  />
+  <br>
+  <img 
+    src="https://placehold.co/500x500/000000/EF4444?text=SCHWAMM%0ABUILDER&font=fira-code" 
+    width="500" 
+    height="500" 
+    alt="SCHWAMM BUILDER" 
+    style="border-radius: 12px; margin-top: 15px;"
+  />
 </div>
 
-  
+<div align="center">
+  <img
+    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=30&pause=1500&color=EF4444&center=true&vCenter=true&width=150&lines=1.2.0%E2%80%8B"
+    alt="1.2.0"
+  />
+</div>
 
-**Fluent message builders for WhatsApp** with [Baileys](https://github.com/WhiskeySockets/Baileys).
+<p align="center">
+  <a href="https://www.npmjs.com/package/schwamm-builder">
+    <img src="https://img.shields.io/badge/npm-schwamm--builder-EF4444?labelColor=000000&style=for-the-badge&logo=npm&logoColor=white" alt="npm">
+  </a>
+  <a href="https://github.com/Schwammm/schwamm-builder">
+    <img src="https://img.shields.io/badge/GitHub-schwamm--builder-EF4444?labelColor=000000&style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+  </a>
+</p>
 
+<p align="center">
+  <img src="https://img.shields.io/npm/dt/schwamm-builder?color=EF4444&labelColor=000000&style=for-the-badge" alt="total downloads">
+  <img src="https://img.shields.io/badge/license-MIT-EF4444?labelColor=000000&style=for-the-badge" alt="license">
+</p>
+
+<p align="center"><i>Thin wrappers around Baileys APIs</i></p>
   
 
 Build interactive buttons, lists, carousels, rich AI-style messages, payments, products, and media with a clean, chainable API.
@@ -44,6 +55,12 @@ npm  i  @whiskeysockets/baileys  schwamm-builder
 
 ## Changelog
 
+### 1.2.0
+
+- Fixed some **`.xStatus`** errors
+- Added **`.xLabel`**  to **RichBuilder**
+- Full README Update
+
 ### 1.1.9
 
 - Fixed TableV2 rendering issue
@@ -55,7 +72,7 @@ npm  i  @whiskeysockets/baileys  schwamm-builder
 ### 1.1.7
 
 
-- added **`.xTabs`**  to **RichBuilder**
+- Added **`.xTabs`**  to **RichBuilder**
 - **`xCarousel`** is now **`xActionCarousel`**
 - `forwarded` now also have `forwardedScore`
 - Fixed Builder Issues
@@ -341,55 +358,33 @@ if (selectedId ===  'b') await s.m.reply('You picked B');
 
 ## Interactive Messages
 
-  
-
 Buttons, lists, nested lists, offers, and carousels for user interactions.
 
-  
-
-### Basic buttons
-
-  
+<details>
+<summary><b>Basic buttons</b></summary>
 
 ```js
-
-await  Builder.interactive()
-
-.xText('Choose an option')
-
-.xFooter('My Bot')
-
-.xButton('Option 1', 'opt1')
-
-.xButton('Option 2', 'opt2')
-
-.xButton('Review', 'review', 'REVIEW')
-
-.send(sock, jid);
-
+await Builder.interactive()
+  .xText('Choose an option')
+  .xFooter('My Bot')
+  .xButton('Option 1', 'opt1')
+  .xButton('Option 2', 'opt2')
+  .xButton('Review', 'review', 'REVIEW')
+  .send(sock, jid);
 ```
 
-  
-
 ```js
-
 .xButtons([
-
-{ label:  'Yes', id:  'yes'  },
-
-{ label:  'No', id:  'no'  },
-
-{ label:  'Maybe', id:  'maybe', icon:  'REVIEW'  }
-
+  { label: 'Yes',   id: 'yes' },
+  { label: 'No',    id: 'no' },
+  { label: 'Maybe', id: 'maybe', icon: 'REVIEW' }
 ])
-
 ```
 
-  
+</details>
 
-### Button types
-
-  
+<details>
+<summary><b>Button types</b></summary>
 
 | Method | Type | Use case |
 |---|---|---|
@@ -399,325 +394,180 @@ await  Builder.interactive()
 | `.xCopyButton(text, code, icon?)` | Copy | Promo codes |
 | `.xReminder(text, id?, icon?)` | Reminder | Set reminders |
 
-  
+</details>
 
-### Lists
+<details>
+<summary><b>Lists</b></summary>
 
-  
+#### List
 
 ```js
-
-await  Builder.interactive()
-
-.xText('Select a category')
-
-.xFooter('Bot')
-
-.xList('Categories', [
-
-{
-
-title:  'Accounts',
-
-rows: [
-
-{ title:  'Profile', id:  'profile', description:  'View your profile' },
-
-{ title:  'Settings', id:  'settings', description:  'Manage settings' }
-
-]
-
-},
-
-{
-
-title:  'Support',
-
-rows: [
-
-{ title:  'Help', id:  'help', description:  'Get help' }
-
-]
-
-}
-
-], 'REVIEW')
-
-.send(sock, jid);
-
+await Builder.interactive()
+  .xText('Select a category')
+  .xFooter('Bot')
+  .xList('Categories', [
+    {
+      title: 'Accounts',
+      rows: [
+        { title: 'Profile',  id: 'profile',  description: 'View your profile' },
+        { title: 'Settings', id: 'settings', description: 'Manage settings' }
+      ]
+    },
+    {
+      title: 'Support',
+      rows: [
+        { title: 'Help', id: 'help', description: 'Get help' }
+      ]
+    }
+  ], 'REVIEW')
+  .send(sock, jid);
 ```
-
-  
 
 Shorthand:
 
-  
-
 ```js
-
 .xListRows('Select', [
-
-{ title:  'Option A', id:  'a', description:  'First option'  },
-
-{ title:  'Option B', id:  'b', description:  'Second option'  }
-
+  { title: 'Option A', id: 'a', description: 'First option'  },
+  { title: 'Option B', id: 'b', description: 'Second option' }
 ], 'Settings')
-
 ```
 
-  
-
-### Nested lists (bottom sheet)
-
-  
+#### Nested List
 
 ```js
-
-await  Builder.interactive()
-
-.xText('Anti System Settings')
-
-.xFooter('Bot')
-
-.xNestedList('Configure', 'Anti')
-
-.xList('Antilink', [{
-
-title:  'Antilink',
-
-rows: [
-
-{ title:  'Enable', id:  'al_on' },
-
-{ title:  'Disable', id:  'al_off' }
-
-]
-
-}], 'REVIEW')
-
-.xList('Antispam', [{
-
-title:  'Antispam',
-
-rows: [
-
-{ title:  'Enable', id:  'as_on' },
-
-{ title:  'Disable', id:  'as_off' }
-
-]
-
-}], 'CALL')
-
-.send(sock, jid);
-
+await Builder.interactive()
+  .xText('Anti System Settings')
+  .xFooter('Bot')
+  .xNestedList('Configure', 'Anti')
+  .xList('Antilink', [{
+    title: 'Antilink',
+    rows: [
+      { title: 'Enable',  id: 'al_on'  },
+      { title: 'Disable', id: 'al_off' }
+    ]
+  }], 'REVIEW')
+  .xList('Antispam', [{
+    title: 'Antispam',
+    rows: [
+      { title: 'Enable',  id: 'as_on'  },
+      { title: 'Disable', id: 'as_off' }
+    ]
+  }], 'CALL')
+  .send(sock, jid);
 ```
 
-  
+</details>
 
-### Offers
-
-  
+<details>
+<summary><b>Offers</b></summary>
 
 ```js
-
 .xOffer('Limited offer', {
-
-url:  'https://example.com/pay',
-
-code:  'SAVE20',
-
-expiration: Math.floor(Date.now() /  1000) +  3600
-
+  url: 'https://example.com/pay',
+  code: 'SAVE20',
+  expiration: Math.floor(Date.now() / 1000) + 3600
 })
-
 ```
 
-  
+</details>
 
-### Carousels
+<details>
+<summary><b>Carousels</b></summary>
 
-  
+#### Carousel
 
 ```js
+const img = 'https://example.com/product.jpg';
 
-const  img = 'https://example.com/product.jpg';
-
-  
-
-await  Builder.interactive()
-
-.xText('Browse products')
-
-.xFooter('Shop')
-
-.xCard({
-
-title:  'Product 1',
-
-text:  'Premium version',
-
-image: img
-
-})
-
-.xButton('Buy', 'buy_1', 'REVIEW')
-
-.xUrlButton('Details', 'https://example.com/product-1')
-
-.xCard({
-
-title:  'Product 2',
-
-text:  'Standard version',
-
-image: img
-
-})
-
-.xList('Options', [{
-
-title:  'Version',
-
-rows: [
-
-{ title:  'Monthly', id:  'monthly' },
-
-{ title:  'Yearly', id:  'yearly' }
-
-]
-
-}], 'REVIEW')
-
-.send(sock, jid);
-
+await Builder.interactive()
+  .xText('Browse products')
+  .xFooter('Shop')
+  .xCard({
+    title: 'Product 1',
+    text:  'Premium version',
+    image: img
+  })
+  .xButton('Buy', 'buy_1', 'REVIEW')
+  .xUrlButton('Details', 'https://example.com/product-1')
+  .xCard({
+    title: 'Product 2',
+    text:  'Standard version',
+    image: img
+  })
+  .xList('Options', [{
+    title: 'Version',
+    rows: [
+      { title: 'Monthly', id: 'monthly' },
+      { title: 'Yearly',  id: 'yearly'  }
+    ]
+  }], 'REVIEW')
+  .send(sock, jid);
 ```
-
-  
 
 Or pass buttons in the card object, or use `.xCards([...])`.
 
-  
-
-### Nested carousel
-
-  
+#### Nested Carousel
 
 ```js
+const img = 'https://example.com/product.jpg';
 
-const  img = 'https://example.com/product.jpg';
-
-  
-
-await  Builder.interactive()
-
-.xText('Settings & products')
-
-.xFooter('Bot')
-
-.xCard({
-
-title:  'Account',
-
-text:  'Manage your account',
-
-image: img
-
-})
-
-.xNestedList('Options', 'Account Settings')
-
-.xList('Profile', [{
-
-title:  'Profile',
-
-rows: [
-
-{ title:  'Edit name', id:  'edit_name' },
-
-{ title:  'Change email', id:  'change_email' }
-
-]
-
-}], 'REVIEW')
-
-.xList('Privacy', [{
-
-title:  'Privacy',
-
-rows: [
-
-{ title:  'Public', id:  'pub' },
-
-{ title:  'Private', id:  'priv' }
-
-]
-
-}], 'CALL')
-
-.xCard({
-
-title:  'Support',
-
-text:  'Get help',
-
-image: img
-
-})
-
-.xList('Help', [{
-
-title:  'Topics',
-
-rows: [
-
-{ title:  'FAQ', id:  'faq' },
-
-{ title:  'Contact', id:  'contact' }
-
-]
-
-}], 'REVIEW')
-
-.send(sock, jid);
-
+await Builder.interactive()
+  .xText('Settings & products')
+  .xFooter('Bot')
+  .xCard({
+    title: 'Account',
+    text:  'Manage your account',
+    image: img
+  })
+  .xNestedList('Options', 'Account Settings')
+  .xList('Profile', [{
+    title: 'Profile',
+    rows: [
+      { title: 'Edit name',    id: 'edit_name'    },
+      { title: 'Change email', id: 'change_email' }
+    ]
+  }], 'REVIEW')
+  .xList('Privacy', [{
+    title: 'Privacy',
+    rows: [
+      { title: 'Public',  id: 'pub'  },
+      { title: 'Private', id: 'priv' }
+    ]
+  }], 'CALL')
+  .xCard({
+    title: 'Support',
+    text:  'Get help',
+    image: img
+  })
+  .xList('Help', [{
+    title: 'Topics',
+    rows: [
+      { title: 'FAQ',     id: 'faq'     },
+      { title: 'Contact', id: 'contact' }
+    ]
+  }], 'REVIEW')
+  .send(sock, jid);
 ```
 
-  
-
----
+</details>
 
   
 
 ## Rich Messages
 
-  
-
 Rich / GenAI-style messages with unified sections. Rendering is **client-dependent**.
 
-  
-
-### Text & headers
-
-  
+<details>
+<summary><b>Text & Headers</b></summary>
 
 ```js
-
-await  Builder.rich()
-
-.xHeader('Title')
-
-.xBody('Body text with optional icon')
-
-.xTip('Small metadata text inside message')
-
-.xInfo('Disclaimer text shown under the message')
-
-.send(sock, jid);
-
+await Builder.rich()
+  .xHeader('Title')
+  .xBody('Body text with optional icon')
+  .xTip('Small metadata text inside message')
+  .xInfo('Disclaimer text shown under the message')
+  .send(sock, jid);
 ```
-
-  
 
 | Method | Purpose | Location |
 |---|---|---|
@@ -726,71 +576,62 @@ await  Builder.rich()
 | `.xTip(text)` | Small info text | Inside message (metadata style) |
 | `.xInfo(text)` | Disclaimer/footer | **Under entire message** (`botMetadata`) |
 
-  
+</details>
 
-### Media
-
-  
-
-Full banner image (`GenAIImaginePrimitive`) and small inline icons (LaTeX entities).
-
-  
+<details>
+<summary><b>Labels</b></summary>
 
 ```js
+.xLabel('LIVE', { bg: '#22C55E', color: '#fff' })
 
-.xImage('https://example.com/banner.jpg', {
-
-mime:  'image/jpg',
-
-width:  600,
-
-height:  400,
-
-status:  'READY',
-
-update_text:  'done'
-
+.xLabel('OK', {
+  bg: '#22C55E',
+  color: '#352a2a',
+  before: 'Status:',
+  after: '!'
 })
-
-  
-
-.xIcon('https://example.com/icon.png', {
-
-width:  200,
-
-height:  200,
-
-fontHeight:  83.333,
-
-padding:  10,
-
-align:  'center',
-
-expression:  'logo'
-
-})
-
-  
-
-.xIcons([
-
-'https://example.com/a.png',
-
-'https://example.com/b.png'
-
-], {
-
-width:  150,
-
-height:  150,
-
-align:  'left'
-
-})
-
 ```
 
-  
+| Option | Description |
+|---|---|
+| `bg` / `background` | Badge background (`#RRGGBB` or `#RRGGBBAA`) |
+| `color` / `textColor` | Badge text color |
+| `before` | Text left of the badge (same row) |
+| `after` | Text right of the badge (same row) |
+
+</details>
+
+<details>
+<summary><b>Media</b></summary>
+
+
+```js
+.xImage('https://example.com/banner.jpg', {
+  mime: 'image/jpg',
+  width: 600,
+  height: 400,
+  status: 'READY',
+  update_text: 'done'
+})
+
+.xIcon('https://example.com/icon.png', {
+  width: 200,
+  height: 200,
+  fontHeight: 83.333,
+  padding: 10,
+  align: 'center',
+  expression: 'logo'
+})
+
+.xIcons([
+  'https://example.com/a.png',
+  'https://example.com/b.png'
+], {
+  width: 150,
+  height: 150,
+  align: 'left'
+})
+```
 
 | Method | Role | Size options |
 |---|---|---|
@@ -798,355 +639,269 @@ align:  'left'
 | `.xIcon(url, opts?)` | Small inline icon | `width`, `height`, `fontHeight`, `padding`, `align`, `expression` |
 | `.xIcons(urls, opts?)` | Several icons | Same as `.xIcon` (shared opts) |
 
-  
+> **Note:** `width` / `height` are hints to the client. Prefer images already at the right resolution.
 
->  **Note:**  `width` / `height` are hints to the client. Prefer images already at the right resolution.
-
+</details>
  
 
-  
 
-### Links
 
-  
+<details>
+<summary><b>Links</b></summary>
 
 ```js
-
 .xLink('Open website', 'https://example.com')
-
 ```
 
-  
-
-### Copy
+</details>
 
   
+<details>
+<summary><b>Copy</b></summary>
 
 ```js
 
 .xCopy('SAVE20')
 
 ```
+</details>
 
-  
 
-### Scroll text (horizontal cards)
-
-  
+<details>
+<summary><b>Scroll text</b></summary>
 
 ```js
-
 .xScrollText([
-
-'Simple text card',
-
-{ text:  'Card with content\nMultiline support'  },
-
-{ text:  'Heading\nBody text', isHeading:  true  }
-
+  'Simple text card',
+  { text: 'Card with content\nMultiline support' },
+  { text: 'Heading\nBody text', isHeading: true }
 ])
-
 ```
 
-  you can use 
-  ```js
-  isHeading: true
-  ```
-
-### Tables
-
-  
+you can use
 
 ```js
+isHeading: true
+```
 
+</details>
+
+<details>
+<summary><b>Tables</b></summary>
+
+
+```js
 .xTableV1('Users', [
-
-['Name', 'Role', 'Status'],
-
-['Alice', 'Admin', 'Active'],
-
-['Bob', 'User', 'Inactive']
-
+  ['Name', 'Role', 'Status'],
+  ['Alice', 'Admin', 'Active'],
+  ['Bob', 'User', 'Inactive']
 ])
-
-  
 
 .xTableV2('Users', [
-
-['Name', 'Role'],
-
-['Alice', 'Admin'],
-
-['Bob', 'User']
-
+  ['Name', 'Role'],
+  ['Alice', 'Admin'],
+  ['Bob', 'User']
 ])
-
 ```
- you can use 
-  ```js
-  isHeading: true
-  ```
-  
 
-### Code blocks
-
-  
+you can use
 
 ```js
+isHeading: true
+```
 
+</details>
+  
+
+<details>
+<summary><b>Code blocks</b></summary>
+
+```js
 .xCodeV1('const x = 42;', 'javascript')
-
 .xCodeV2('console.log("hi")', 'python')
-
 ```
 
-  
+</details>
 
-### Sources
 
-  
+<details>
+<summary><b>Sources</b></summary>
 
 ```js
-
 .xSources([
-
-{ name:  'Wikipedia', url:  'https://en.wikipedia.org', subtitle:  'Web', favicon:  'https://example.com/favicon.ico'  },
-
+  { name: 'Wikipedia', url: 'https://en.wikipedia.org', subtitle: 'Web', favicon: 'https://example.com/favicon.ico' }
 ])
-
 ```
 
-  
-
-### Citations
+</details>
 
   
+
+
+
+<details>
+<summary><b>Citations</b></summary>
 
 ```js
-
 .xCitations([
-
-{ title:  'Article', url:  'https://example.com/article', snippet:  'Another insight'  }
-
+  { title: 'Article', url: 'https://example.com/article', snippet: 'Another insight' }
 ])
-
 ```
 
-  
+</details>
 
-### Suggestions
 
-  
+<details>
+<summary><b>Suggestions</b></summary>
 
 ```js
-
 .xSuggestions([
-
-'Tell me more',
-
-'Explain differently',
-
-'Show examples'
-
+  'Tell me more',
+  'Explain differently',
+  'Show examples'
 ])
-
 ```
 
-  
+</details>
 
-### Posts
-
-  
+<details>
+<summary><b>Posts</b></summary>
 
 ```js
-
 .xPosts([{
-
-username:  'john_doe',
-
-title:  'Amazing sunset',
-
-thumbnail_url:  'https://example.com/thumb.jpg',
-
-post_url:  'https://example.com/post',
-
-is_verified:  true,
-
-likes_count:  1250,
-
-comments_count:  45,
-
-shares_count:  12
-
+  username: 'netanyahu',
+  title: 'is that kosher?',
+  thumbnail_url: 'https://example.com/thumb.jpg',
+  post_url: 'https://example.com/post',
+  is_verified: true,
+  likes_count: 1250,
+  comments_count: 45,
+  shares_count: 12
 }])
-
 ```
 
-  
+</details>
 
-### Reels
-
-  
+<details>
+<summary><b>Reels</b></summary>
 
 ```js
-
 .xReels([{
-
-username:  'creator',
-
-videoUrl:  'https://example.com/video.mp4',
-
-thumbnailUrl:  'https://example.com/thumb.jpg',
-
-is_verified:  true,
-
-likes_count:  5000
-
-}]),
-
-```
-
-  
-
-### Products
-
-  
-
-```js
-
-.xProducts([{
-
-title:  'Premium Ebook',
-
-brand:  'Author Name',
-
-price:  '9.99 EUR',
-
-product_url:  'https://example.com/shop',
-
-image_url:  'https://example.com/product.jpg'
-
+  username: 'kosher',
+  videoUrl: 'https://example.com/video.mp4',
+  thumbnailUrl: 'https://example.com/thumb.jpg',
+  is_verified: true,
+  likes_count: 6769
 }])
-
 ```
 
-  
+</details>
 
-### Action widgets
-
-  
+<details>
+<summary><b>Products</b></summary>
 
 ```js
+.xProducts([{
+  title: 'Premium Ebook',
+  brand: 'Author Name',
+  price: '9.99 EUR',
+  product_url: 'https://example.com/shop',
+  image_url: 'https://example.com/product.jpg'
+}])
+```
 
+</details>
+
+
+<details>
+<summary><b>Action widgets</b></summary>
+
+```js
 .xActionRow('Quick actions', [
-
-{ label:  'Start', toast:  'Starting...'  },
-
-{ label:  'Cancel', toast:  'Cancelled'  }
-
+  { label: 'Start',  toast: 'Starting...' },
+  { label: 'Cancel', toast: 'Cancelled' }
 ])
-
-  
 
 .xActionCarousel([
-
-{ title:  'Card 1', ctas: [{ label:  'Go', toast:  'Navigating...' }] },
-
-{ title:  'Card 2', ctas: [{ label:  'Learn more' }] }
-
+  { title: 'Card 1', ctas: [{ label: 'Go', toast: 'Navigating...' }] },
+  { title: 'Card 2', ctas: [{ label: 'Learn more' }] }
 ])
-
 ```
 
-  
+</details>
 
-### HTML
 
-  
-
-Rich HTML (can include JS).
-
-  
+<details>
+<summary><b>Social profiles</b></summary>
 
 ```js
-
-const  html = `<html><body style="margin:0;padding:12px;font-family:sans-serif">
-
-<h3>Hello</h3>
-
-<p>Interactive HTML works here.</p>
-
-</body></html>`;
-
-  
-
-await  Builder.rich()
-
-.xHtml(html)
-
-.send(sock, jid);
-
+await Builder.rich()
+  .xHeader('Lookup')
+  .xBody('Profil')
+  .xSocial('instagram', 'zuck')
+  .xSocial('facebook', 'zuck', 'See results')
+  .xSocial('threads', 'handle')
+  .xSocial('website', 'https://example.com', 'Open site')
+  .send(sock, jid);
 ```
 
-  
+| Arg | Description |
+|---|---|
+| `service` | `instagram` / `ig`, `facebook` / `fb`, `threads`, `telegram` / `tg`, `website` / `web` |
+| `name` | Handle (without `@`) or full URL |
+| `label` | Chip label (default: `See results`) |
 
-#### Sounds (local files only)
+</details>
 
-  
+
+<details>
+<summary><b>HTML</b></summary>
+
+```js
+const html = `<html><body style="margin:0;padding:12px;font-family:sans-serif">
+  <h3>Hello</h3>
+  <p>Interactive HTML works here.</p>
+</body></html>`;
+
+await Builder.rich()
+  .xHtml(html)
+  .send(sock, jid);
+```
+Can include JS.
+</details>
+
+
+<details>
+<summary><b>HTML Sounds (local files only)</b></summary>
 
 In HTML call `play('id')`.
 
-  
-
 ```js
-
-await  Builder.rich()
-
-.xHtml(`<div>hi</div>`, {
-
-sound:  './commands/mp/beep.mp3',
-
-volume:  1,
-
-loop:  false,
-
-autoplay:  true
-
-})
-
-.send(sock, jid);
-
-  
-
-await  Builder.rich()
-
-.xHtml(`
-
-<button onclick="play('win')">Win</button>
-
-<button onclick="play('lose')">Lose</button>
-
-`, {
-
-sounds: {
-
-win:  './commands/mp/win.mp3',
-
-lose:  './commands/mp/lose.mp3'
-
-},
-
-volume:  1,
-
-loop:  false
-
-})
-
-.send(sock, jid);
-
+await Builder.rich()
+  .xHtml(`<div>hi</div>`, {
+    sound: './commands/mp/beep.mp3',
+    volume: 1,
+    loop: false,
+    autoplay: true
+  })
+  .send(sock, jid);
 ```
 
-  
+```js
+await Builder.rich()
+  .xHtml(`
+    <button onclick="play('win')">Win</button>
+    <button onclick="play('lose')">Lose</button>
+  `, {
+    sounds: {
+      win:  './commands/mp/win.mp3',
+      lose: './commands/mp/lose.mp3'
+    },
+    volume: 1,
+    loop: false
+  })
+  .send(sock, jid);
+```
 
 | Option | Description |
 |---|---|
@@ -1156,44 +911,13 @@ loop:  false
 | `loop` | Default `false`; set `true` to loop |
 | `autoplay` | `true` = first/default sound on open; or an ID string, e.g. `'win'` |
 
-### Social profiles
-
-  
-
-```js
-
-await  Builder.rich()
-
-.xHeader('Lookup')
-
-.xBody('Profil')
-
-.xSocial('instagram', 'zuck')
-
-.xSocial('facebook', 'zuck', 'See results')
-
-.xSocial('threads', 'handle')
-
-.xSocial('website', 'https://example.com', 'Open site')
-
-.send(sock, jid);
-
-```
-
-  
-
-| Arg | Description |
-|---|---|
-| `service` | `instagram` / `ig`, `facebook` / `fb`, `threads`, `telegram` / `tg`, `website` / `web` |
-| `name` | Handle (without `@`) or full URL |
-| `label` | Chip label (default: `See results`) |
+</details>
 
 
-### Tabs
 
-Opens WhatsApp’s **See results** sheet with custom tabs. Only some types because the most arent working very well.
 
-**Types:** `text` | `table` | `code` | `html`
+<details>
+<summary><b>Tabs</b></summary>
 
 ```js
 await Builder.rich()
@@ -1271,19 +995,18 @@ HTML tab with local sounds (same options as `.xHtml`):
 ])
 ```
 
+| Option | Description |
+|---|---|
+| `name` | Tab title |
+| `type` | `text` \| `table` \| `code` \| `html` |
+| `content` | Text, table rows, code string, or HTML |
+| `language` | Code language (default `javascript`) |
+| `sections` | Multiple blocks in one tab (overrides `type`) |
+| `options` | HTML only: `sound` / `sounds`, `volume`, `loop`, `autoplay` |
+| `id` | Optional; otherwise a UUID is assigned |
 
-| Option       | Description                                      |
-| ----------- | ------------------------------------------------ |
-| `name`      | Tab title                                        |
-| `type`      | `text` \| `table` \| `code` \| `html`            |
-| `content`   | Text, table rows, code string, or HTML           |
-| `language`  | Code language (default `javascript`)             |
-| `sections`  | Multiple blocks in one tab (overrides `type`)    |
-| `options`   | HTML only: `sound` / `sounds`, `volume`, `loop`, `autoplay` |
-| `id`        | Optional; otherwise a UUID is assigned           |
+</details>
 
-
-  
 
 ### Complete example
 
@@ -1347,101 +1070,68 @@ height:  300
 
 ## Payment Messages
 
-  
 
-### Request payment
 
-  
-
-```js
-
-await  Builder.payment()
-
-.xRequest({
-
-amount:  25,
-
-currency:  'EUR',
-
-text:  'Please pay 25 EUR for your order',
-
-from:  'me@s.whatsapp.net'
-
-})
-
-.send(sock, jid);
-
-```
-
-  
-
-### Order
-
-  
+<details>
+<summary><b>Request payment</b></summary>
 
 ```js
-
-await  Builder.payment()
-
-.xOrder({
-
-text:  'Thanks for your order!',
-
-amount:  67,
-
-currency:  'EUR',
-
-itemCount:  3,
-
-thumbnail:  'https://example.com/thumb.png'
-
-})
-
-.send(sock, jid);
-
+await Builder.payment()
+  .xRequest({
+    amount: 25,
+    currency: 'EUR',
+    text: 'Please pay 25 EUR for your order',
+    from: 'me@s.whatsapp.net'
+  })
+  .send(sock, jid);
 ```
 
-  
+</details>
+
+
+
+
+<details>
+<summary><b>Order</b></summary>
+
+```js
+await Builder.payment()
+  .xOrder({
+    text: 'Thanks for your order!',
+    amount: 67,
+    currency: 'EUR',
+    itemCount: 3,
+    thumbnail: 'https://example.com/thumb.png'
+  })
+  .send(sock, jid);
+```
 
 `thumbnail` can be a URL or Buffer.
 
-  
+</details>
 
-### Product
 
-  
+<details>
+<summary><b>Product</b></summary>
 
 ```js
-
-await  Builder.payment()
-
-.xProduct({
-
-title:  'Premium Plan',
-
-description:  'Unlimited features for 1 month',
-
-amount:  9.99,
-
-currency:  'EUR',
-
-image:  'https://example.com/product.png',
-
-productId:  'sku-premium',
-
-retailerId:  '',
-
-businessOwnerJid:  'business@s.whatsapp.net'
-
-})
-
-.send(sock, jid);
-
+await Builder.payment()
+  .xProduct({
+    title: 'Premium Plan',
+    description: 'Unlimited features for 1 month',
+    amount: 9.99,
+    currency: 'EUR',
+    image: 'https://example.com/product.png',
+    productId: 'sku-premium',
+    retailerId: '',
+    businessOwnerJid: 'business@s.whatsapp.net'
+  })
+  .send(sock, jid);
 ```
 
-  
-
 `image` is required (URL or Buffer).
+
+</details>
 
   
 
@@ -1511,246 +1201,156 @@ await  Builder.other()
 
 ---
 
-  
 
-## Global Flags (`xOpts`)
 
-  
-
-Available on **all** builders: `interactive`, `rich`, `payment`, `other`.
-
-  
+<details>
+<summary><b>Global Flags</b></summary>
 
 ```js
-
 .xOpts({
-
-ai:  true,
-
-secure:  true,
-
-forward:  true,
-
-forwardingCount: 271
-
-status:  true,
-
-// status: 'order',
-
-// status: { type: 'order', text: 'Hi', itemCount: 1 },
-
-// status: { type: 'product', title: 'Item', price: 9.99, currency: 'EUR' },
-
-// status: { type: 'stickerpack', packName: 'My Pack' },
-
-// status: { type: 'image' | 'video' | 'sticker' | 'text' },
-
-bypassDownloadBtn:  true,
-
-bypassDownloadBtnV2:  true,
-
-bypassDownloadInterval:  2000,
-
-bypassDownloadMax:  0,
-
-deleteForMe:  true
-
+  ai: true,
+  secure: true,
+  forward: true,
+  forwardedCount: 271,
+  status: true,
+  // status: 'order',
+  // status: { type: 'order', text: 'Hi', itemCount: 1 },
+  // status: { type: 'product', title: 'Item', price: 9.99, currency: 'EUR' },
+  // status: { type: 'stickerpack', text: 'My Pack' },
+  // status: { type: 'image' | 'video' | 'sticker' | 'text' },
+  // status: { type: 'video', text: 'Clip', duration: 12 },
+  bypassDownloadBtn: true,
+  bypassDownloadBtnV2: true,
+  bypassDownloadInterval: 2000,
+  bypassDownloadMax: 0,
+  deleteForMe: true
 })
-
 ```
-
-  
 
 | Opt | Effect |
 |---|---|
 | `ai` | AI/bot label — **private chats only** |
 | `secure` | Secure meta / business attributes |
-| `forward` | `number` or `true` → forwarded score; `false` / `null` to clear |
-| `status` | `true` \| type string \| `{ type, text, message, itemCount, title, price, currency, packName }` |
+| `forward` | `true` / `false` — mark as forwarded |
+| `forwardedCount` | Forward score when `forward: true` (default `1`) |
+| `status` | `true` \| type string \| `{ type, text, message, itemCount, title, price, currency, duration }` |
 | `bypassDownloadBtn` | **V1** — rich inline render instead of download button |
 | `bypassDownloadBtnV2` | **V2** — more reliable after closing WhatsApp and reopening the chat |
 | `bypassDownloadInterval` | Delay in ms between V2 attempts |
 | `bypassDownloadMax` | Max V2 attempts (`0` = unlimited / continuous) |
 | `deleteForMe` | After send, try **delete for me only** (others still see it) |
 
-  
+</details> 
 
-### Status quote
 
-  
-
-```js
-
-await  Builder.other()
-
-.xText('Visible chat text')
-
-.xOpts({
-
-status: { type:  'order', text:  'Order line in quote', itemCount:  2 }
-
-})
-
-.send(sock, jid);
-
-```
-
-  
-
-### Forwarded
-
-  
+<details>
+<summary><b>Status quote</b></summary>
 
 ```js
-
-await  Builder.interactive()
-
-.xText('Forwarded message')
-
-.xButton('OK', 'ok')
-
-.xOpts({ forward:  true, forwardingCount: 67 })
-
-.send(sock, jid);
-
+await Builder.other()
+  .xText('Visible chat text')
+  .xOpts({
+    status: { type: 'order', text: 'Order line in quote', itemCount: 2 }
+  })
+  .send(sock, jid);
 ```
 
-  
+</details>
 
-### AI label
-
-  
+<details>
+<summary><b>Forwarded</b></summary>
 
 ```js
-
-await  Builder.rich()
-
-.xBody('This is an AI response')
-
-.xOpts({ ai:  true  })
-
-.send(sock, jid);
-
+await Builder.interactive()
+  .xText('Forwarded message')
+  .xButton('OK', 'ok')
+  .xOpts({ forward: true, forwardedCount: 67 })
+  .send(sock, jid);
 ```
 
-  
+</details>
+
+<details>
+<summary><b>AI label</b></summary>
+
+```js
+await Builder.rich()
+  .xBody('This is an AI response')
+  .xOpts({ ai: true })
+  .send(sock, jid);
+```
 
 ⚠️ Only works in private chats.
 
-  
+</details>
 
-### Bypass download (rich)
-
-  
+<details>
+<summary><b>Bypass download (rich)</b></summary>
 
 **V1**
 
-  
-
 ```js
-
-await  Builder.rich()
-
-.xImage('https://example.com/banner.jpg', { mime:  'image/jpg'  })
-
-.xBody('Banner test')
-
-.xOpts({ bypassDownloadBtn:  true  })
-
-.send(sock, jid);
-
+await Builder.rich()
+  .xImage('https://example.com/banner.jpg', { mime: 'image/jpg' })
+  .xBody('Banner test')
+  .xOpts({ bypassDownloadBtn: true })
+  .send(sock, jid);
 ```
-
-  
 
 **V2**
 
-  
-
 ```js
-
-await  Builder.rich()
-
-.xImage('https://example.com/banner.jpg', { mime:  'image/jpg'  })
-
-.xBody('Banner test')
-
-.xOpts({
-
-bypassDownloadBtnV2:  true,
-
-bypassDownloadInterval:  2000,
-
-bypassDownloadMax:  0
-
-})
-
-.send(sock, jid);
-
+await Builder.rich()
+  .xImage('https://example.com/banner.jpg', { mime: 'image/jpg' })
+  .xBody('Banner test')
+  .xOpts({
+    bypassDownloadBtnV2: true,
+    bypassDownloadInterval: 2000,
+    bypassDownloadMax: 0
+  })
+  .send(sock, jid);
 ```
 
-  
+</details>
 
-### Delete for me only
-
-  
-
-```js
-
-await  Builder.other()
-
-.xText('Hallo')
-
-.xOpts({ deleteForMe:  true  })
-
-.send(sock, jid);
-
-```
-
-  
-
-### Combined flags
-
-  
+<details>
+<summary><b>Delete for me only</b></summary>
 
 ```js
-
-await  Builder.other()
-
-.xText('Hi')
-
-.xOpts({
-
-ai:  true,
-
-secure:  true,
-
-forward:  3,
-
-status: { type:  'text' },
-
-deleteForMe:  false
-
-})
-
-.send(sock, jid);
-
+await Builder.other()
+  .xText('Hallo')
+  .xOpts({ deleteForMe: true })
+  .send(sock, jid);
 ```
 
-  
+</details>
+
+<details>
+<summary><b>Combined flags</b></summary>
+
+```js
+await Builder.other()
+  .xText('Hi')
+  .xOpts({
+    ai: true,
+    secure: true,
+    forward: true,
+    forwardedCount: 3,
+    status: { type: 'text' },
+    deleteForMe: false
+  })
+  .send(sock, jid);
+```
+
+</details>
 
 ---
 
-  
 
 <p  align="center">
 <strong>MADE BY SCHWAMM</strong>
 </p>
 
-  
-
 ## License
-
-  
 
 MIT
