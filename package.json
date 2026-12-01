@@ -1,6 +1,6 @@
 {
   "name": "schwamm-builder",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Fluent Baileys builders for interactive buttons, lists, carousels, payments, products, and rich messages",
   "main": "index.js",
   "license": "MIT",

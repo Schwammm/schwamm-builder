@@ -15,8 +15,8 @@
 
 <div align="center">
   <img
-    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=30&pause=1500&color=EF4444&center=true&vCenter=true&width=150&lines=1.2.0%E2%80%8B"
-    alt="1.2.0"
+    src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=30&pause=1500&color=EF4444&center=true&vCenter=true&width=150&lines=1.2.1%E2%80%8B"
+    alt="1.2.1"
   />
 </div>
 
@@ -55,81 +55,15 @@ npm  i  @whiskeysockets/baileys  schwamm-builder
 
 ## Changelog
 
+### 1.2.1
+
+- Fixed index errors
+
 ### 1.2.0
 
 - Fixed some **`.xStatus`** errors
 - Added **`.xLabel`**  to **RichBuilder**
 - Full README Update
-
-### 1.1.9
-
-- Fixed TableV2 rendering issue
-
-### 1.1.8
-
-- Fixed README
-
-### 1.1.7
-
-
-- Added **`.xTabs`**  to **RichBuilder**
-- **`xCarousel`** is now **`xActionCarousel`**
-- `forwarded` now also have `forwardedScore`
-- Fixed Builder Issues
-- Fixed README
-
-  
-
-### 1.1.4 , 1.1.5 , 1.1.6
-
-  
-
-- Fixed readme errors
-
-  
-
-### 1.1.3
-
-  
-
--  **`xOpts` expanded** — shared flags: `ai`, `secure`, `forward`, `status`, `bypassDownloadBtn` / `V2`, **`deleteForMe`**
-
-- Removed standalone **`.xWAStatus()`** / **`.xForwarded()`** — use `.xOpts({ status: … })` and `.xOpts({ forward: n })`
-
--  **Other:** stickers + audio (PTT); basic media API only
-
--  **Rich:**  **`.xSocial(service, name, label?)`** — Instagram / Facebook / Threads / Telegram / website chips
-
-- Status quote text is independent of message body (set via `status.text` / `status.message`)
-
-  
-
-### 1.1.2
-
-  
-
-- Fixed the **`Cannot find module './Selection'`** error on some terminals
-
-  
-
-### 1.1.1
-
-  
-
-- Added **`bypassDownloadBtnV2`** — more reliable download-button bypass when reopening a chat after WhatsApp was closed
-
-- V2 supports optional `bypassDownloadInterval` and `bypassDownloadMax`
-
-  
-
-### 1.1.0
-
-  
-
-- Added **`bypassDownloadBtn`** (V1) via `.xOpts({ bypassDownloadBtn: true })`
-
-- Fixed **`.xImage()`** (rich) — uses `GenAIImaginePrimitive` so banners render more reliably
-
   
 
 ---
